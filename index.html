@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منيو مطعم عتوگي الرقمي - الطعم العراقي الأصيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+      --primary: #2980b9;       /* الأزرق الفاتح لقميص عتوگي */
+      --bg-main: #0f172a;       /* كحلي داكن فاخر يتناسق مع الأزرق */
+      --bg-card: #1e293b;       /* خلفية كروت الوجبات بلون أزرق داكن */
+      --bg-nav: #1e293b;        /* خلفية شريط الأقسام العلوي */
+      --text-main: #ffffff;     /* الأبيض النقي للنصوص الأساسية */
+      --text-muted: #94a3b8;    /* الرمادي الفاتح للنصوص الفرعية */
+      --accent: #87a96b;        /* الأخضر الزيتوني الهادئ لبنطلون الشخصية */
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior: smooth;}
+  body{background:var(--bg-main);font-family:'Tajawal',sans-serif;color:var(--text-main);padding:26px 13px 46px;display:flex;justify-content:center}
+  
+  /* غطاء التحميل السلس */
+  #loader {
+      position: fixed;
+      top:0; left:0; width:100vw; height:100vh;
+      background: var(--bg-main);
+      z-index: 9999;
+      display: flex; justify-content: center; align-items: center;
+      transition: opacity 0.5s ease;
+  }
+  .spinner {
+      width: 50px; height: 50px;
+      border: 5px solid rgba(41, 128, 185, 0.15);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s infinite linear;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .card{width:100%;max-width:760px;
+    background:radial-gradient(120% 55% at 50% -6%, var(--bg-card) 0%, var(--bg-main) 60%, #090d16 100%);
+    border:1px solid rgba(41, 128, 185, 0.4);border-radius:6px;
+    box-shadow:0 30px 80px rgba(0,0,0,.65), inset 0 0 0 6px rgba(41, 128, 185, 0.05);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:14px;border:1px solid rgba(41, 128, 185, 0.2);border-radius:3px;pointer-events:none;z-index:0}
+  .inner{padding:40px 30px 30px;position:relative;z-index:1}
+
+  /* الهيدر واللوجو المسترجع */
+  .crest{text-align:center;margin-bottom:12px;position:relative}
+  .logo-container {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 15px;
+      position: relative;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--primary) 0%, #5dade2 100%);
+      box-shadow: 0 0 25px rgba(41, 128, 185, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+  }
+  .logo-container:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 35px rgba(41, 128, 185, 0.65);
+  }
+  .restaurant-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--bg-main);
+  }
+  .logo-tooltip {
+      position: absolute;
+      bottom: -15px;
+      background: var(--accent);
+      color: var(--bg-main);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(5px);
+      transition: all 0.25s ease;
+  }
+  .logo-container:hover .logo-tooltip {
+      opacity: 1;
+      transform: translateY(0);
+  }
+
+  .brand-ar{font-family:'Amiri',serif;font-weight:700;font-size:50px;line-height:1;color:var(--text-main);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .brand-en{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:7px;color:var(--primary);margin-top:9px;text-transform:uppercase;padding-right:7px}
+  .brand-sub{font-size:11.5px;color:var(--text-muted);letter-spacing:1px;margin-top:10px;font-weight:300}
+
+  .info-pills {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px auto 10px;
+      flex-wrap: wrap;
+  }
+  .pill {
+      background: rgba(30, 41, 59, 0.5);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      color: var(--text-main);
+      border: 1px solid rgba(41, 128, 185, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+  }
+  .pill i { color: var(--primary); }
+
+  .grill{display:flex;align-items:center;justify-content:center;gap:5px;margin:20px auto;height:14px}
+  .grill i{display:block;width:2px;height:100%;background:linear-gradient(var(--primary),rgba(41, 128, 185, 0.12));border-radius:2px}
+  .grill i:nth-child(2n){height:70%}.grill i:nth-child(3n){height:52%}
+
+  /* شريط تصفح الأقسام الدائري */
+  .categories-slider {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 900;
+      padding: 12px 10px;
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(41, 128, 185, 0.3);
+      margin: 15px -30px 25px -30px;
+      padding-left: 30px;
+      padding-right: 30px;
+  }
+  .categories-slider::-webkit-scrollbar { display: none; }
+  
+  .cat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      min-width: 65px;
+      transition: all 0.3s ease;
+  }
+  .cat-icon-circle {
+      width: 48px;
+      height: 48px;
+      background: rgba(30, 41, 59, 0.5);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      border: 1px solid rgba(41, 128, 185, 0.3);
+      transition: all 0.3s ease;
+  }
+  .cat-item span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+  }
+  .cat-item.active .cat-icon-circle {
+      background: var(--primary);
+      color: var(--text-main);
+      border-color: #5dade2;
+      box-shadow: 0 0 12px rgba(41, 128, 185, 0.5);
+      transform: scale(1.05);
+  }
+  .cat-item.active span {
+      color: var(--primary);
+      font-weight: 700;
+  }
+
+  /* تصميم تخطيط عمودي البيتزا مع الشيف عتوگي */
+  .pizza-grid-container {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-top: 15px;
+  }
+  .pizza-list-side {
+      flex: 1;
+      min-width: 0;
+  }
+  
+  /* لوحة الشيف عتوگي في قسم البيتزا */
+  .pizza-image-side {
+      width: 210px;
+      background: transparent;
+      border: none;
+      padding: 0 12px 12px 12px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: flex-start;
+  }
+  .pizza-image-side:hover {
+      transform: translateY(-5px) scale(1.06);
+  }
+  .pizza-thumbs-up-img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      object-fit: contain;
+  }
+  .pizza-image-bubble {
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      position: absolute;
+      top: -70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      width: 220px;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: all 0.3s ease;
+      text-align: center;
+      pointer-events: none;
+  }
+  .pizza-image-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+  }
+  .pizza-image-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 8px;
+      height: 8px;
+      background: var(--bg-main);
+      border-right: 1px solid var(--primary);
+      border-bottom: 1px solid var(--primary);
+  }
+  .pizza-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-top: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  /* تصميم تخطيط عمودي لحم بعجين مع الشيف عتوگي */
+  .pastry-grid-container {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-top: 15px;
+  }
+  .pastry-list-side {
+      flex: 1;
+      min-width: 0;
+  }
+  
+  /* لوحة الشيف عتوگي في قسم لحم بعجين */
+  .pastry-image-side {
+      width: 210px;
+      background: transparent;
+      border: none;
+      padding: 0 12px 12px 12px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: flex-start;
+  }
+  .pastry-image-side:hover {
+      transform: translateY(-5px) scale(1.06);
+  }
+  .pastry-thumbs-up-img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      object-fit: contain;
+  }
+  .pastry-image-bubble {
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      position: absolute;
+      top: -70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      width: 220px;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: all 0.3s ease;
+      text-align: center;
+      pointer-events: none;
+  }
+  .pastry-image-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+  }
+  .pastry-image-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 8px;
+      height: 8px;
+      background: var(--bg-main);
+      border-right: 1px solid var(--primary);
+      border-bottom: 1px solid var(--primary);
+  }
+
+  /* تصميم تخطيط عمودي الصفيحة الشامية */
+  .sfeeha-grid-container {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-top: 15px;
+  }
+  .sfeeha-list-side {
+      flex: 1;
+      min-width: 0;
+  }
+  
+  /* لوحة الشيف عتوگي في قسم الصفيحة */
+  .sfeeha-image-side {
+      width: 210px;
+      background: transparent;
+      border: none;
+      padding: 0 12px 12px 12px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: flex-start;
+  }
+  .sfeeha-image-side:hover {
+      transform: translateY(-5px) scale(1.06);
+  }
+  .sfeeha-thumbs-up-img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      object-fit: contain;
+  }
+  .sfeeha-image-bubble {
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      position: absolute;
+      top: -70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      width: 220px;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: all 0.3s ease;
+      text-align: center;
+      pointer-events: none;
+  }
+  .sfeeha-image-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+  }
+  .sfeeha-image-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 8px;
+      height: 8px;
+      background: var(--bg-main);
+      border-right: 1px solid var(--primary);
+      border-bottom: 1px solid var(--primary);
+  }
+
+  /* الأقسام والأصناف */
+  .section{margin:26px 0; scroll-margin-top: 100px;}
+  .sec-head{display:flex;align-items:baseline;gap:11px;margin-bottom:4px}
+  .sec-title{font-family:'Amiri',serif;font-weight:700;font-size:26px;color:var(--primary);white-space:nowrap}
+  .sec-en{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+  .sec-rule{flex:1;height:1px;background:linear-gradient(to left,transparent,rgba(41, 128, 185, 0.4))}
+
+  .col-head{display:flex;margin:4px 2px 8px}
+  .col-head .spacer{flex:1}
+  .col-head span{width:75px;text-align:center;font-size:10.5px;color:var(--accent);letter-spacing:1px;font-weight:700}
+
+  .item{display:flex;align-items:flex-start;gap:8px;padding:12px 2px; transition: background 0.2s;}
+  .item + .item{border-top:1px dashed rgba(41, 128, 185, 0.14)}
+  .it-main{flex:1;min-width:0}
+  .it-name{font-size:16px;font-weight:700;color:var(--text-main)}
+  .it-desc{font-size:11px;color:var(--text-muted);font-weight:300;margin-top:4px;line-height:1.5}
+  .prices{display:flex;flex:none;gap:6px;align-items:center}
+  
+  .price-btn {
+      width: 75px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(41, 128, 185, 0.08);
+      border: 1px solid rgba(41, 128, 185, 0.3);
+      border-radius: 4px;
+      padding: 6px 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+  }
+  .price-btn:hover {
+      background: var(--primary);
+      color: var(--text-main);
+      box-shadow: 0 0 10px rgba(41,128,185,0.4);
+      transform: scale(1.05);
+  }
+  .price-btn:active {
+      transform: scale(0.95);
+  }
+  .price-btn.single{width:auto;min-width:80px;padding:6px 10px}
+
+  /* الفوتر */
+  .foot{margin-top:30px;text-align:center;border:1px solid rgba(41, 128, 185, 0.3);border-radius:4px;padding:18px 16px;background:rgba(0,0,0,0.2)}
+  .foot .h{font-family:'Amiri',serif;font-size:18px;color:var(--primary);margin-bottom:8px}
+  .foot .line{font-size:12.5px;color:var(--text-main);margin:4px 0;font-weight:300}
+  .foot .phone{font-size:15px;color:var(--text-main);font-weight:700;direction:ltr;letter-spacing:1px}
+  .note{text-align:center;font-size:10.5px;color:var(--text-muted);margin-top:12px;font-weight:300}
+
+  .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 12px;
+  }
+  .social-link {
+      color: var(--text-muted);
+      font-size: 14px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+  }
+  .social-link:hover {
+      color: var(--primary);
+  }
+
+  /* توست كلام عتوگي العائم في الأسفل - متموضع بالمنتصف */
+  .speech-toast {
+      position: fixed;
+      bottom: 95px; /* فوق شريط السلة الطافي */
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      width: calc(100% - 40px);
+      max-width: 500px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      z-index: 1001;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      line-height: 1.45;
+  }
+  .speech-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+  }
+  .speech-toast-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+      flex-shrink: 0;
+      object-fit: cover;
+  }
+  .speech-toast-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+      margin-inline-start: auto;
+      padding-inline-start: 10px;
+      line-height: 1;
+  }
+  .speech-toast-close:hover {
+      color: var(--text-main);
+  }
+
+  /* زر السلة الطافي السفلي */
+  .bottom-cart-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 500px;
+      background: linear-gradient(135deg, var(--primary) 0%, #4da3ff 100%);
+      padding: 14px 24px;
+      border-radius: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(41, 128, 185, 0.3);
+      cursor: pointer;
+      z-index: 999;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text-main);
+      font-family: 'Tajawal', sans-serif;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform: translateX(-50%) scale(0.9);
+      opacity: 0;
+      pointer-events: none;
+  }
+  .bottom-cart-bar.show {
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+  }
+  .cart-bar-left { display: flex; align-items: center; gap: 10px; }
+  .cart-bar-count {
+      background: var(--bg-main); color: var(--text-main);
+      padding: 2px 10px; border-radius: 20px; font-size: 0.85rem;
+  }
+
+  /* مودال السلة الجانبي */
+  .cart-sidebar {
+      position: fixed; top: 0; right: -100%;
+      width: 100%; max-width: 420px; height: 100%;
+      background: var(--bg-main);
+      border-left: 2px solid var(--primary);
+      box-shadow: -10px 0 40px rgba(0,0,0,0.7);
+      z-index: 2000; transition: 0.4s cubic-bezier(0.1, 0.8, 0.25, 1);
+      display: flex; flex-direction: column; padding: 24px;
+      color: var(--text-main);
+      font-family: 'Tajawal', sans-serif;
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-sidebar-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(41, 128, 185, 0.3); padding-bottom: 15px;
+  }
+  .cart-sidebar-header h3 {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      color: var(--primary);
+  }
+  .close-cart-btn { background: none; border: none; color: var(--primary); font-size: 1.8rem; cursor: pointer; }
+  
+  .cart-items-scroller { flex-grow: 1; overflow-y: auto; margin-top: 15px; display: flex; flex-direction: column; gap: 12px; }
+  .sidebar-cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg-card); padding: 12px; border-radius: 12px; border: 1px solid rgba(41, 128, 185, 0.15);
+  }
+  .item-meta-info h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+  .item-meta-info span { color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-top: 3px; display: inline-block; }
+  
+  .qty-picker { display: flex; align-items: center; gap: 12px; }
+  .picker-btn { background: var(--bg-card); border: 1px solid rgba(41, 128, 185, 0.3); color: var(--primary); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .picker-btn:hover { background: var(--primary); color: var(--text-main); }
+  
+  .cart-sidebar-footer { border-top: 1px solid rgba(41, 128, 185, 0.3); padding-top: 15px; margin-top: 15px; }
+  .total-row { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; margin-bottom: 15px; }
+  .total-row span:last-child { color: var(--primary); }
+  
+  .submit-wa-btn {
+      width: 100%; background: #25d366; color: #fff; border: none;
+      padding: 14px; border-radius: 12px; font-size: 1.05rem; font-weight: 700;
+      cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+      box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+      transition: all 0.2s ease;
+  }
+  .submit-wa-btn:hover {
+      background: #20ba5a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+  }
+
+  .dark-overlay {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.75); backdrop-filter: blur(3px); z-index: 1999; display: none;
+  }
+  .dark-overlay.show { display: block; }
+
+  @media (max-width:768px) {
+      .categories-slider {
+          margin: 15px -16px 25px -16px;
+          padding-left: 16px;
+          padding-right: 16px;
+      }
+  }
+
+  @media (max-width: 600px) {
+      .pizza-grid-container, .pastry-grid-container, .sfeeha-grid-container {
+          flex-direction: column-reverse;
+      }
+      .pizza-image-side, .pastry-image-side, .sfeeha-image-side {
+          width: 100%;
+          max-width: 240px;
+          margin: 0 auto 15px;
+          align-self: center;
+      }
+  }
+
+  @media (max-width:480px){
+    .inner{padding:30px 16px 24px}.brand-ar{font-size:40px}.sec-title{font-size:22px}
+    .it-name{font-size:14px}.it-desc{font-size:10px}
+    .price-btn{font-size:13px;width:65px;padding:4px 0}
+    .price-btn.single{min-width:68px;padding:4px 6px}
+    .col-head span{width:65px}
+    .logo-container { width: 90px; height: 90px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- غطاء التحميل -->
+  <div id="loader"><div class="spinner"></div></div>
+
+  <div class="card"><div class="inner">
+
+    <!-- شعار مطعم عتوگي برأس الصفحة -->
+    <div class="crest">
+      <div class="logo-container" onclick="clickAvatarHeader()">
+          <img src="logo.jpg" alt="لوجو مطعم عتوگي" class="restaurant-logo">
+          <div class="logo-tooltip">اضغط عليّ! 👨‍🍳</div>
+      </div>
+      <div class="brand-ar">عتوگي</div>
+      <div class="brand-en">ATOOKI RESTAURANT</div>
+      <div class="brand-sub">لحومنا عراقية خالصة 100% 🥩 · نكهة ممتازة بأيدي عراقية</div>
+    </div>
+
+    <!-- معلومات التواصل السريعة -->
+    <div class="info-pills">
+        <div class="pill"><i class="fa-solid fa-location-dot"></i> تكريت - شارع زبونة - مجاور عيادة دكتور معن</div>
+        <div class="pill"><i class="fa-solid fa-phone"></i> 07711112820</div>
+    </div>
+
+    <div class="grill"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- شريط الأقسام السريع للتمرير السلس -->
+    <nav class="categories-slider">
+        <div class="cat-item active" onclick="jumpToSection('sec-pizza', this)">
+            <div class="cat-icon-circle"><i class="fa-solid fa-pizza-slice"></i></div>
+            <span>البيتزا</span>
+        </div>
+        <div class="cat-item" onclick="jumpToSection('sec-lahm-bi-ajeen', this)">
+            <div class="cat-icon-circle"><i class="fa-solid fa-cookie"></i></div>
+            <span>لحم بعجين</span>
+        </div>
+        <div class="cat-item" onclick="jumpToSection('sec-manaqeesh', this)">
+            <div class="cat-icon-circle"><i class="fa-solid fa-bread-slice"></i></div>
+            <span>المناقيش</span>
+        </div>
+        <div class="cat-item" onclick="jumpToSection('sec-sfeeha', this)">
+            <div class="cat-icon-circle"><i class="fa-solid fa-circle"></i></div>
+            <span>صفيحة</span>
+        </div>
+        <div class="cat-item" onclick="jumpToSection('sec-meals', this)">
+            <div class="cat-icon-circle"><i class="fa-solid fa-utensils"></i></div>
+            <span>وجبات</span>
+        </div>
+        <div class="cat-item" onclick="jumpToSection('sec-drinks', this)">
+            <div class="cat-icon-circle"><i class="fa-solid fa-bottle-water"></i></div>
+            <span>مشروبات</span>
+        </div>
+    </nav>
+
+    <!-- PIZZA -->
+    <div class="section" id="sec-pizza">
+      <div class="sec-head"><span class="sec-title">البيتزا الإيطالية</span><span class="sec-en">Italian Pizza</span><span class="sec-rule"></span></div>
+      
+      <!-- تخطيط شبكي يجمع القائمة مع صورة الشيف ويم البيتزا -->
+      <div class="pizza-grid-container">
+          
+          <!-- قائمة البيتزا -->
+          <div class="pizza-list-side">
+              <div class="col-head"><span class="spacer"></span><span>وسط</span><span>كبير</span></div>
+              
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">بيتزا لحم</div>
+                  <div class="it-desc">لحم بقري طازج ولذيذ · موزاريلا ذائبة مطاطية · زيتون · فلفل مشكل · فطر · صلصة عتوگي المميزة</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn" onclick="addToCart('pz1', 'وسط', 9000, 'بيتزا لحم')">9,000</div>
+                  <div class="price-btn" onclick="addToCart('pz1', 'كبير', 13000, 'بيتزا لحم')">13,000</div>
+                </div>
+              </div>
+              
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">بيتزا دجاج</div>
+                  <div class="it-desc">قطع دجاج متبلة ومحمرة · جبن موزاريلا · زيتون · ذرة حلوة · فلفل بارد · صلصة البيتزا اللذيذة</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn" onclick="addToCart('pz2', 'وسط', 7000, 'بيتزا دجاج')">7,000</div>
+                  <div class="price-btn" onclick="addToCart('pz2', 'كبير', 11000, 'بيتزا دجاج')">11,000</div>
+                </div>
+              </div>
+              
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">بيتزا ببروني</div>
+                  <div class="it-desc">بيبيروني بقري فاخر · كمية مضاعفة من جبنة الموزاريلا · صلصة بيتزا غنية بالأعشاب الإيطالية</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn" onclick="addToCart('pz3', 'وسط', 7000, 'بيتزا ببروني')">7,000</div>
+                  <div class="price-btn" onclick="addToCart('pz3', 'كبير', 11000, 'بيتزا ببروني')">11,000</div>
+                </div>
+              </div>
+
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">بيتزا مارغريتا</div>
+                  <div class="it-desc">جبنة موزاريلا ذائبة غنية · صلصة طماطم إيطالية بالأعشاب والريحان الفريش · زيت زيتون بكر</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn" onclick="addToCart('pz4', 'وسط', 7000, 'بيتزا مارغريتا')">7,000</div>
+                  <div class="price-btn" onclick="addToCart('pz4', 'كبير', 11000, 'بيتزا مارغريتا')">11,000</div>
+                </div>
+              </div>
+              
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">بيتزا الفصول الأربعة</div>
+                  <div class="it-desc">توليفة ممتازة تجمع بين اللحم البقري · قطع الدجاج · البيبيروني · خضار مشكل · موزاريلا ذائبة</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn" onclick="addToCart('pz5', 'وسط', 8000, 'بيتزا الفصول الأربعة')">8,000</div>
+                  <div class="price-btn" onclick="addToCart('pz5', 'كبير', 12000, 'بيتزا الفصول الأربعة')">12,000</div>
+                </div>
+              </div>
+              
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">بيتزا خضار</div>
+                  <div class="it-desc">موزاريلا · زيتون أسود · ذرة حلوة · فلفل أخضر · فطر · شرائح طماطم · صلصة بيتزا شهية بالأعشاب</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn" onclick="addToCart('pz6', 'وسط', 6000, 'بيتزا خضار')">6,000</div>
+                  <div class="price-btn" onclick="addToCart('pz6', 'كبير', 10000, 'بيتزا خضار')">10,000</div>
+                </div>
+              </div>
+
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">بيتزا فطر</div>
+                  <div class="it-desc">شرائح فطر فريش · موزاريلا مطاطية ذائبة · صلصة طماطم سرية · زيتون أسود</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn" onclick="addToCart('pz7', 'وسط', 6000, 'بيتزا فطر')">6,000</div>
+                  <div class="price-btn" onclick="addToCart('pz7', 'كبير', 10000, 'بيتزا فطر')">10,000</div>
+                </div>
+              </div>
+
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">بيتزا عتوكي (المميزة)</div>
+                  <div class="it-desc">خلطة الشيف عتوكي السرية المميزة تجمع اللحوم والخضار والجبن المضاعف بطعم خيالي لا يقاوم! 🍕🔥</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn" onclick="addToCart('pz8', 'وسط', 10000, 'بيتزا عتوكي (المميزة)')">10,000</div>
+                  <div class="price-btn" onclick="addToCart('pz8', 'كبير', 14000, 'بيتزا عتوكي (المميزة)')">14,000</div>
+                </div>
+              </div>
+          </div>
+
+          <!-- صورة الشيف عتوگي الجديدة يم البيتزا - مدمجة الخلفية تماماً -->
+          <div class="pizza-image-side" onclick="clickPizzaBanner()">
+              <div class="pizza-image-bubble" id="pizza-image-bubble">هلا بيك عيوني! جرب بيتزا لحم فرش وعليها الضمان 🍕🥩</div>
+              <img src="pizza_atuki_navy.jpg" alt="الشيف عتوگي يأكل البيتزا" class="pizza-thumbs-up-img">
+              <div class="pizza-badge">اضغط عليّ! 🍕</div>
+          </div>
+
+      </div>
+    </div>
+
+    <!-- LAHM BI AJEEN -->
+    <div class="section" id="sec-lahm-bi-ajeen">
+      <div class="sec-head"><span class="sec-title">لحم بعجين عتوگي</span><span class="sec-en">Lahm Bi Ajeen</span><span class="sec-rule"></span></div>
+      
+      <!-- تخطيط شبكي يجمع القائمة مع صورة الشيف ويم اللحم بعجين -->
+      <div class="pastry-grid-container">
+          
+          <!-- قائمة لحم بعجين -->
+          <div class="pastry-list-side">
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">لحم بعجين عادي</div>
+                  <div class="it-desc">عجينة رقيقة مغطاة بلحم بلدي طازج مفروم ومتبل بالخضار والبهارات العراقية الأصيلة بالفرن</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn single" onclick="addToCart('la1', 'عادي', 2000, 'لحم بعجين عادي')">2,000</div>
+                </div>
+              </div>
+              
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">لحم بعجين بالجبن</div>
+                  <div class="it-desc">اللحم العراقي المتبل اللذيذ على العجينة الرقيقة ومغطى بطبقة سخية وذائبة من جبن الموزاريلا والشيدر</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn single" onclick="addToCart('la2', 'عادي', 2500, 'لحم بعجين بالجبن')">2,500</div>
+                </div>
+              </div>
+
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">لحم بعجين بالبيض</div>
+                  <div class="it-desc">اللحم العراقي المتبل اللذيذ على العجينة الرقيقة ومخبوز بالفرن مع البيض البلدي الطازج</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn single" onclick="addToCart('la3', 'عادي', 2500, 'لحم بعجين بالبيض')">2,500</div>
+                </div>
+              </div>
+
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">لحم بعجين بالجبن والبيض</div>
+                  <div class="it-desc">عجينة اللحم المتبل الغنية بطبقة مزدوجة من جبنة الموزاريلا والبيض البلدي من الفرن مباشرة</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn single" onclick="addToCart('la4', 'عادي', 3000, 'لحم بعجين بالجبن والبيض')">3,000</div>
+                </div>
+              </div>
+          </div>
+
+          <!-- صورة الشيف عتوگي الجديدة يم المعجنات - مدمجة الخلفية تماماً -->
+          <div class="pastry-image-side" onclick="clickPastryBanner()">
+              <div class="pastry-image-bubble" id="pastry-image-bubble">هلا بيك عيوني! جرب لحم بعجين عراقي أصيل حار بالفرن 🔥🥩</div>
+              <img src="pastry_atuki_navy.jpg" alt="الشيف عتوگي يأكل لحم بعجين" class="pastry-thumbs-up-img">
+              <div class="pizza-badge">اضغط عليّ! 🍕</div>
+          </div>
+
+      </div>
+    </div>
+
+    <!-- MANAQEESH -->
+    <div class="section" id="sec-manaqeesh">
+      <div class="sec-head"><span class="sec-title">المناقيش والفطاير</span><span class="sec-en">Manaqeesh &amp; Fatayer</span><span class="sec-rule"></span></div>
+      
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">مناقيش جبنة</div>
+          <div class="it-desc">جبنة قشقوان وموزاريلا فاخرة ذائبة ذات طعم غني على عجينة ذهبية ساخنة ومقرمشة</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('mn1', 'عادي', 1500, 'مناقيش جبنة')">1,500</div>
+        </div>
+      </div>
+      
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">مناقيش زعتر</div>
+          <div class="it-desc">زعتر حلبي أصيل فاخر ممزوج بزيت الزيتون البكر النقي، مخبوز على عجينة خفيفة ومثالية</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('mn2', 'عادي', 1500, 'مناقيش زعتر')">1,500</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">مناقيش محمرة</div>
+          <div class="it-desc">صلصة محمرة مكسبة ومتبلة بزيت الزيتون البكر الأصيل وحبة البركة على عجينة خفيفة ولذيذة</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('mn3', 'عادي', 1500, 'مناقيش محمرة')">1,500</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">مناقيش (زعتر بالجبن)</div>
+          <div class="it-desc">توليفة شهية وخلطة ممتازة تجمع بين الزعتر الأصيل والجبنة الذائبة والمطاطية</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('mn4', 'عادي', 2000, 'مناقيش (زعتر بالجبن)')">2,000</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">مناقيش محمرة بالجبن</div>
+          <div class="it-desc">صلصة المحمرة المتبلة الحارة اللذيذة مع طبقة غنية وشهية من جبنة الموزاريلا الذائبة</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('mn5', 'عادي', 2000, 'مناقيش محمرة بالجبن')">2,000</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">مناقيش شرحات دجاج بالجبن</div>
+          <div class="it-desc">شرحات صدر دجاج متبلة ومشوية مع طبقة موزاريلا ذائبة ممتازة على عجينة الفطائر الهشة</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('mn6', 'عادي', 4000, 'مناقيش شرحات دجاج بالجبن')">4,000</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">مناقيش مشكل (بيدا تركية)</div>
+          <div class="it-desc">فطيرة بيدا تركية فاخرة مشكلة بالجبن واللحم البلدي المفروم والخضار من الفرن مباشرة</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('mn7', 'عادي', 4000, 'مناقيش مشكل (بيدا تركية)')">4,000</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">مناقيش ماجدية بالجبن</div>
+          <div class="it-desc">عجينة الفطائر الهشة مغطاة بخلطة ماجدية مميزة وجبن موزاريلا ذائب ومكسب</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('mn8', 'عادي', 2000, 'مناقيش ماجدية بالجبن')">2,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SFEEHA -->
+    <div class="section" id="sec-sfeeha">
+      <div class="sec-head"><span class="sec-title">الصفيحة الشامية الأصيلة</span><span class="sec-en">Shami Sfeeha</span><span class="sec-rule"></span></div>
+      
+      <!-- تخطيط شبكي يجمع القائمة مع صورة الشيف ويم الصفيحة -->
+      <div class="sfeeha-grid-container">
+          
+          <!-- قائمة الصفيحة -->
+          <div class="sfeeha-list-side">
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">صفيحة لحم</div>
+                  <div class="it-desc">لحم بلدي طازج مفروم ناعم ومتبل بدبس الرمان والصنوبر والبهارات الشامية الخاصة مطهوة بالفرن الحجري</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn single" onclick="addToCart('sf1', 'عادي', 1500, 'صفيحة لحم')">1,500</div>
+                </div>
+              </div>
+              
+              <div class="item">
+                <div class="it-main">
+                  <div class="it-name">صفيحة لحم بالجبن</div>
+                  <div class="it-desc">صفيحة اللحم الشامية الغنية بالبهارات ودبس الرمان والمغطاة بطبقة غنية من جبنة الموزاريلا الذائبة والمطاطية</div>
+                </div>
+                <div class="prices">
+                  <div class="price-btn single" onclick="addToCart('sf2', 'عادي', 2000, 'صفيحة لحم بالجبن')">2,000</div>
+                </div>
+              </div>
+          </div>
+
+          <!-- صورة الشيف عتوگي الجديدة يم الصفيحة - مدمجة الخلفية تماماً ومتناسقة علوياً -->
+          <div class="sfeeha-image-side" onclick="clickSfeehaBanner()">
+              <div class="sfeeha-image-bubble" id="sfeeha-image-bubble">جرب صفيحة شامية بدبس الرمان واللحم الفرش عيني 🥩🤤</div>
+              <img src="sfeeha_atuki_navy.jpg" alt="الشيف عتوگي يأكل صفيحة" class="sfeeha-thumbs-up-img">
+              <div class="pizza-badge">اضغط عليّ! 🍕</div>
+          </div>
+
+      </div>
+    </div>
+
+    <!-- MEALS -->
+    <div class="section" id="sec-meals">
+      <div class="sec-head"><span class="sec-title">وجبات عتوگي العائلية والمشتركة</span><span class="sec-en">Atooki Meals</span><span class="sec-rule"></span></div>
+      
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">وجبة عتوكي (شخصين)</div>
+          <div class="it-desc">وجبة غنية تكفي لشخصين: برجر لحم/دجاج جامبو ملغمة مع بيبسي بارد وبطاطا مقرمشة وتشكيلة مقبلات وصوصات</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('ml1', 'عادي', 15000, 'وجبة عتوكي (شخصين)')">15,000</div>
+        </div>
+      </div>
+      
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">وجبة عتوكي (4 أشخاص)</div>
+          <div class="it-desc">وجبة عائلية متكاملة: ٤ قطع برجر منوعة، وجبة شاورما عربي، بطاطا حجم عائلي، مقبلات مشكلة، صوصات ومشروبات كولا منعشة</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('ml2', 'عادي', 25000, 'وجبة عتوكي (4 أشخاص)')">25,000</div>
+        </div>
+      </div>
+      
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">وجبة عائلي (8 أشخاص)</div>
+          <div class="it-desc">أقوى وجبة للتجمعات الملكية الكبيرة: تشكيلة فاخرة من البرجر، الشاورما، الكرسبي، الأجنحة، بطاطا عائلية عملاقة مع صوصات وكولا عائلي</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('ml3', 'عادي', 45000, 'وجبة عائلي (8 أشخاص)')">45,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="section" id="sec-drinks">
+      <div class="sec-head"><span class="sec-title">المشروبات</span><span class="sec-en">Drinks</span><span class="sec-rule"></span></div>
+      
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">ماء</div>
+          <div class="it-desc">عبوة مياه معدنية باردة وصافية</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('dr1', 'عادي', 250, 'ماء')">250</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">شاي</div>
+          <div class="it-desc">استكان شاي عراقي مهيل ومخدر على الفحم أصيل</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('dr2', 'عادي', 500, 'شاي')">500</div>
+        </div>
+      </div>
+      
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">لبن</div>
+          <div class="it-desc">كوب لبن شنينة عراقي مالح ومنعش ممزوج بالنعناع البارد</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('dr3', 'عادي', 500, 'لبن')">500</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="it-main">
+          <div class="it-name">بيبسي</div>
+          <div class="it-desc">عبوة بيبسي غازية باردة ومنعشة لمذاق مثالي ومكمل للوجبة الدسمة</div>
+        </div>
+        <div class="prices">
+          <div class="price-btn single" onclick="addToCart('dr4', 'عادي', 500, 'بيبسي')">500</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grill"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- الفوتر ومعلومات الاتصال المحدثة -->
+    <div class="foot">
+      <div class="h">مطعم عتوگي الرقمي</div>
+      <div class="line">تكريت · شارع زبونة — مجاور عيادة دكتور معن</div>
+      <div class="phone">0771 111 2820</div>
+      
+      <div class="social-icons">
+          <a href="https://facebook.com" target="_blank" class="social-link"><i class="fa-brands fa-facebook"></i> بيتزا و لحم بعجين عتوكي</a>
+          <a href="https://instagram.com/atuki.restaurant" target="_blank" class="social-link"><i class="fa-brands fa-instagram"></i> atuki.restaurant</a>
+      </div>
+    </div>
+    <div class="note">جميع الأسعار بالدينار العراقي</div>
+
+  </div></div>
+
+  <!-- توست كلام عتوگي العائم في الأسفل - متموضع بالمنتصف -->
+  <div class="speech-toast" id="speech-toast">
+      <img src="logo.jpg" alt="لوجو عتوگي" class="speech-toast-avatar">
+      <div style="display: flex; flex-direction: column;">
+          <strong style="color: var(--primary); font-size: 11px;">الشيف عتوگي 👨‍🍳</strong>
+          <span id="speech-toast-text">هلا بيك عيوني!</span>
+      </div>
+      <button class="speech-toast-close" onclick="closeSpeechToast()">&times;</button>
+  </div>
+
+  <!-- بار السلة الطافي السفلي -->
+  <button class="bottom-cart-bar" id="bottom-cart-bar" onclick="openCartSidebar()">
+      <div class="cart-bar-left">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>عرض السلة الحالية</span>
+          <span class="cart-bar-count" id="cart-count">0</span>
+      </div>
+      <span id="cart-total-bar">0 د.ع</span>
+  </button>
+
+  <!-- مودال السلة الجانبي -->
+  <div class="dark-overlay" id="cart-overlay" onclick="closeCartSidebar()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+      <div class="cart-sidebar-header">
+          <h3>طلباتك الحالية</h3>
+          <button class="close-cart-btn" onclick="closeCartSidebar()">&times;</button>
+      </div>
+      <div class="cart-items-scroller" id="cart-items-container">
+          <!-- تتولد هنا يدوياً -->
+      </div>
+      <div class="cart-sidebar-footer">
+          <div class="total-row">
+              <span>المجموع الكلي:</span>
+              <span id="total-amount-sidebar">0 د.ع</span>
+          </div>
+          <button class="submit-wa-btn" onclick="fireWhatsAppOrder()">
+              <i class="fa-brands fa-whatsapp"></i>
+              إرسال الطلب للمطعم
+          </button>
+      </div>
+  </div>
+
+  <script>
+      let cartList = [];
+
+      window.addEventListener('DOMContentLoaded', () => {
+          // إخفاء اللودر بشكل ناعم
+          setTimeout(() => {
+              const loader = document.getElementById('loader');
+              loader.style.opacity = '0';
+              setTimeout(() => loader.style.display = 'none', 500);
+          }, 600);
+
+          setTimeout(popAvatarBubble, 2500);
+      });
+
+      function jumpToSection(sectionId, btn) {
+          const section = document.getElementById(sectionId);
+          if (section) {
+              section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          document.querySelectorAll('.cat-item').forEach(i => i.classList.remove('active'));
+          btn.classList.add('active');
+      }
+
+      function addToCart(itemId, size, price, name) {
+          const uniqueKey = itemId + (size !== 'عادي' ? ` (${size})` : '');
+          const displayName = name + (size !== 'عادي' ? ` (${size})` : '');
+          
+          const match = cartList.find(c => c.key === uniqueKey);
+          if(match) {
+              match.qty++;
+          } else {
+              cartList.push({ key: uniqueKey, title: displayName, price: price, qty: 1 });
+          }
+          refreshCart();
+
+          // تأثيرات كلام الشيف عتوگي باللهجة العراقية
+          if(itemId.startsWith('pz')) {
+              talkIraqi("عاشت إيدك عيني! ضفت أطيب بيتزا بالسلة.. ألف عافية مقدماً! 🍕😍");
+          } else if(itemId.startsWith('ml')) {
+              talkIraqi("وجبة عائلية ملغمة للفطاحل! بلش الجد عيني 😋🔥");
+          } else {
+              talkIraqi("تمت الإضافة! الأكل صار بالسلة وعتوگي يضمنلك الطعم عيوني 🤤");
+          }
+      }
+
+      function refreshCart() {
+          const listContainer = document.getElementById('cart-items-container');
+          listContainer.innerHTML = '';
+          let sum = 0; let totalItems = 0;
+
+          cartList.forEach(c => {
+              sum += c.price * c.qty;
+              totalItems += c.qty;
+              listContainer.innerHTML += `
+                  <div class="sidebar-cart-item">
+                      <div class="item-meta-info">
+                          <h4>${c.title}</h4>
+                          <span>${(c.price * c.qty).toLocaleString()} د.ع</span>
+                      </div>
+                      <div class="qty-picker">
+                          <button class="picker-btn" onclick="alterQty('${c.key}', 1)">+</button>
+                          <span>${c.qty}</span>
+                          <button class="picker-btn" onclick="alterQty('${c.key}', -1)">-</button>
+                      </div>
+                  </div>
+              `;
+          });
+
+          document.getElementById('cart-count').innerText = totalItems;
+          document.getElementById('cart-total-bar').innerText = sum.toLocaleString() + " د.ع";
+          document.getElementById('total-amount-sidebar').innerText = sum.toLocaleString() + " د.ع";
+
+          // إظهار أو إخفاء بار السلة الطافي
+          const cartBar = document.getElementById('bottom-cart-bar');
+          if (totalItems > 0) {
+              cartBar.classList.add('show');
+          } else {
+              cartBar.classList.remove('show');
+          }
+      }
+
+      function alterQty(key, delta) {
+          let record = cartList.find(c => c.key === key);
+          if(record) {
+              record.qty += delta;
+              if(record.qty <= 0) cartList = cartList.filter(c => c.key !== key);
+          }
+          refreshCart();
+      }
+
+      function openCartSidebar() {
+          document.getElementById('cart-sidebar').classList.add('open');
+          document.getElementById('cart-overlay').classList.add('show');
+      }
+      
+      function closeCartSidebar() {
+          document.getElementById('cart-sidebar').classList.remove('open');
+          document.getElementById('cart-overlay').classList.remove('show');
+      }
+
+      // الكلام باللهجة العراقية والتحكم في توست الكلام
+      function talkIraqi(text) {
+          const toast = document.getElementById('speech-toast');
+          const toastText = document.getElementById('speech-toast-text');
+          if (toast && toastText) {
+              toastText.innerText = text;
+              toast.classList.add('show');
+              if (window.toastTimeout) clearTimeout(window.toastTimeout);
+              window.toastTimeout = setTimeout(() => {
+                  toast.classList.remove('show');
+              }, 4500);
+          }
+      }
+
+      function clickAvatarHeader() {
+          const lines = [
+              "لا تضل صافن عيني.. اطلب أطيب أكل عراقي من مطعم عتوگي الأصيل! 😂🥩",
+              "كل الهلا بيك عيوني.. لحومنا عراقية 100% والخبز حار ومكسب! 🥖",
+              "الأكل حار وجاهز.. ضيف الأكلة للسلة وفضها عيني! 😋🔥",
+              "شعارنا: ملغم يعني ملغم! جرب وتأكد بنفسك عيوني 😍",
+              "تحتاج مساعدة بالطلب؟ السلة موجودة وتوصل للواتساب مباشرة 📱"
+          ];
+          talkIraqi(lines[Math.floor(Math.random() * lines.length)]);
+      }
+
+      function clickPizzaBanner() {
+          const lines = [
+              "عيني هذي البيتزا ملغمة جبن ولحم بقري طازج.. راح تاكل وتدعيلي! 🍕🤤",
+              "بيتزا عتوگي غير.. العجينة خفيفة والجبنة تمط من تكريت لبغداد! 😂🍕",
+              "ملغم يعني ملغم! الشيف عتوگي يضمنلك أقوى بيتزا لحم فرش بتكريت كلها! 🥩🔥",
+              "دوس على السعر (وسط أو كبير) وضب السلة بأطيب بيتزا عتوگي! 🍕😍"
+          ];
+          const text = lines[Math.floor(Math.random() * lines.length)];
+          talkIraqi(text);
+
+          // إظهار فقاعة الكلام الصغيرة فوق كارت الشيف بالبيتزا
+          const cardBubble = document.getElementById('pizza-image-bubble');
+          if (cardBubble) {
+              cardBubble.innerText = text;
+              cardBubble.classList.add('show');
+              if (window.cardBubbleTimeout) clearTimeout(window.cardBubbleTimeout);
+              window.cardBubbleTimeout = setTimeout(() => {
+                  cardBubble.classList.remove('show');
+              }, 4000);
+          }
+      }
+
+      function clickPastryBanner() {
+          const lines = [
+              "لحم بعجين عراقي حار ومكسب.. تاكل صوابعك وراه عيني! 🥩🤤",
+              "عيني الشيف عتوگي يضمنلك معجنات لحم بعجين بالبيض والجبن حارة حالا! 🔥😋",
+              "غرقان بالجبن يعني غرقان! جرب لحم بعجين بالجبن وادعيلي عيني 🧀😍"
+          ];
+          const text = lines[Math.floor(Math.random() * lines.length)];
+          talkIraqi(text);
+
+          // إظهار فقاعة الكلام الصغيرة فوق كارت الشيف بالمعجنات
+          const cardBubble = document.getElementById('pastry-image-bubble');
+          if (cardBubble) {
+              cardBubble.innerText = text;
+              cardBubble.classList.add('show');
+              if (window.pastryBubbleTimeout) clearTimeout(window.pastryBubbleTimeout);
+              window.pastryBubbleTimeout = setTimeout(() => {
+                  cardBubble.classList.remove('show');
+              }, 4000);
+          }
+      }
+
+      function clickSfeehaBanner() {
+          const lines = [
+              "عيني هذي صفيحة لحم بالفرن ودبس الرمان.. حامضة وحلوة وطعم خرافي! 🥩🤤",
+              "صفيحة عتوگي الشامية باللحم والجبن.. شي يفتح النفس عيوني! 😍🥩",
+              "تاكل صفيحة حارة من الفرن حالا.. ألف عافية عيوني! 😋🔥",
+              "اللحم عراقي ودبس الرمان لبناني أصيل.. جرب وادعيلي! 🇱🇧🇮🇶"
+          ];
+          const text = lines[Math.floor(Math.random() * lines.length)];
+          talkIraqi(text);
+
+          // إظهار فقاعة الكلام الصغيرة فوق كارت الشيف بالصفيحة
+          const cardBubble = document.getElementById('sfeeha-image-bubble');
+          if (cardBubble) {
+              cardBubble.innerText = text;
+              cardBubble.classList.add('show');
+              if (window.sfeehaBubbleTimeout) clearTimeout(window.sfeehaBubbleTimeout);
+              window.sfeehaBubbleTimeout = setTimeout(() => {
+                  cardBubble.classList.remove('show');
+              }, 4000);
+          }
+      }
+
+      function popAvatarBubble() {
+          talkIraqi("هلا بيك عيوني! المنيو صار ملغم، دوس على كارت البيتزا أو اللوجو لنسولف! 😍");
+      }
+
+      function closeSpeechToast() {
+          document.getElementById('speech-toast').classList.remove('show');
+      }
+
+      function fireWhatsAppOrder() {
+          if(cartList.length === 0) {
+              alert("السلة مابيها شي عيني! ضيف جم أكلة أول!");
+              return;
+          }
+          let text = "*طلب جديد من منيو عتوگي الرقمي الفاخر 🍕*\n\n";
+          let sum = 0;
+          cartList.forEach((c, idx) => {
+              text += `${idx + 1}. ${c.title} [العدد: ${c.qty}] -> ${(c.price * c.qty).toLocaleString()} د.ع\n`;
+              sum += c.price * c.qty;
+          });
+          text += `\n*المجموع الكلي:* ${sum.toLocaleString()} دينار عراقي 💰\n\nيرجى تأكيد وتوصيل الطلب سرياً!`;
+          window.open(`https://wa.me/9647711112820?text=${encodeURIComponent(text)}`, '_blank');
+      }
+  </script>
+</body>
+</html>
